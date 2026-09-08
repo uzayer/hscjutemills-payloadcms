@@ -22,7 +22,8 @@ export async function Header() {
   ])
 
   const navItems = header.navItems ?? []
-  const [shortName, ...rest] = company.name.split(' Ltd.')
+  // The reference sets the brand lock without the legal suffix; the footer carries it.
+  const brandName = company.name.replace(/\s+Ltd\.?$/, '')
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-[color-mix(in_srgb,var(--paper)_88%,transparent)] backdrop-blur-[10px]">
@@ -39,8 +40,7 @@ export async function Header() {
             <MillMark />
           )}
           <span className="font-[family-name:var(--font-condensed)] text-[15px] leading-[1.15] font-bold tracking-[0.1em] uppercase">
-            {shortName}
-            {rest.length > 0 ? ' Ltd.' : ''}
+            {brandName}
             <span className="block text-[11px] font-semibold tracking-[0.22em] text-muted-foreground">
               {company.address.locality} · Bangladesh
             </span>
@@ -60,10 +60,9 @@ export async function Header() {
           <Action
             action={{ label: header.ctaLabel, url: header.ctaUrl }}
             className="h-auto px-[15px] py-2.5 text-sm"
+            leading={<WhatsAppIcon />}
             variant="mill"
-          >
-            <WhatsAppIcon />
-          </Action>
+          />
         </nav>
       </div>
     </header>

@@ -29,10 +29,9 @@ export const MillCta: React.FC<{
         <Action
           action={{ label: `WhatsApp · ${company.phone}`, url: company.whatsappUrl }}
           className="h-auto px-5 py-3"
+          leading={<WhatsAppIcon />}
           variant="mill"
-        >
-          <WhatsAppIcon />
-        </Action>
+        />
         <Action
           action={{ label: company.email, url: `mailto:${company.email}?subject=Jute%20inquiry` }}
           className="h-auto px-5 py-3"

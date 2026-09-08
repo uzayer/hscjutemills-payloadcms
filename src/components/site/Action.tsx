@@ -16,9 +16,11 @@ export const Action: React.FC<{
   action?: SiteAction | null
   children?: React.ReactNode
   className?: string
+  /** Rendered before the label. The mill's buttons lead with the WhatsApp mark. */
+  leading?: React.ReactNode
   size?: ButtonProps['size']
   variant?: ButtonProps['variant']
-}> = ({ action, children, className, size = 'lg', variant = 'default' }) => {
+}> = ({ action, children, className, leading, size = 'lg', variant = 'default' }) => {
   if (!action?.url) return null
 
   const classes = cn(buttonVariants({ size, variant }), className)
@@ -26,6 +28,7 @@ export const Action: React.FC<{
   if (isExternal(action.url)) {
     return (
       <a className={classes} href={action.url} rel="noreferrer" target="_blank">
+        {leading}
         <span>{action.label}</span>
         <span className="sr-only"> (opens in a new tab)</span>
         {children}
@@ -35,6 +38,7 @@ export const Action: React.FC<{
 
   return (
     <Link className={classes} href={action.url}>
+      {leading}
       <span>{action.label}</span>
       {children}
     </Link>

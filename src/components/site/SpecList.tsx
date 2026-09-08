@@ -45,6 +45,27 @@ export const FactSheet: React.FC<{
   ) : null
 
 /**
+ * The hero stamp: the same pairs as a fact sheet, but set label over value with no
+ * rules between them, the way a shipping mark is stencilled. Deliberately a separate
+ * component rather than a restyled `FactSheet` — the two are read differently and the
+ * plain-CSS rules of one would have to be unpicked to become the other.
+ */
+export const StampSheet: React.FC<{
+  className?: string
+  facts: Specification[]
+}> = ({ className, facts }) =>
+  facts.length > 0 ? (
+    <dl className={cn('mill-stamp', className)}>
+      {facts.map((fact, index) => (
+        <React.Fragment key={fact.id ?? `${fact.label}-${index}`}>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </React.Fragment>
+      ))}
+    </dl>
+  ) : null
+
+/**
  * Variants rendered as a matrix. Every variant of a product is entered with the same
  * specification labels, so the labels of the first row become the column heads and each
  * variant becomes a row — which is why the range and size tables are held as variants

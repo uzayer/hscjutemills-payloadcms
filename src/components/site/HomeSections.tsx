@@ -8,7 +8,7 @@ import { cn } from '@/utilities/ui'
 import { Action } from './Action'
 import { MillMark } from './MillMark'
 import { ProductCard } from './ProductCard'
-import { FactSheet, VariantTable } from './SpecList'
+import { FactSheet, StampSheet, VariantTable } from './SpecList'
 import { WeaveCanvas } from './WeaveCanvas'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
@@ -49,9 +49,12 @@ export const HomeHero: React.FC<{ hero: Home['hero'] }> = ({ hero }) => (
             <p className="mt-5 max-w-[34ch] text-[19px] text-mill-ink/80">{hero.subtext}</p>
           </Reveal>
           <Reveal className="mt-7 flex flex-wrap gap-3" delay={0.08} direction="none" eager>
-            <Action action={hero.primaryAction} className="h-auto px-5 py-3" variant="mill">
-              <WhatsAppIcon />
-            </Action>
+            <Action
+              action={hero.primaryAction}
+              className="h-auto px-5 py-3"
+              leading={<WhatsAppIcon />}
+              variant="mill"
+            />
             <Action
               action={hero.secondaryAction}
               className="h-auto px-5 py-3"
@@ -61,8 +64,8 @@ export const HomeHero: React.FC<{ hero: Home['hero'] }> = ({ hero }) => (
         </div>
         {hero.stamp?.length ? (
           <Reveal delay={0.12} direction="none" eager>
-            <FactSheet
-              className="mb-1.5 border-t-0 border border-mill-ink/30 px-[22px] py-5 [&>div]:grid-cols-1 [&>div]:gap-0.5 [&>div]:border-b-0 [&>div]:py-0 [&>div]:pb-4 [&>div:last-child]:pb-0 [&_dt]:text-fibre-2 [&_dd]:text-[15px]"
+            <StampSheet
+              className="mb-1.5 border border-mill-ink/30 px-[22px] py-5"
               facts={hero.stamp}
             />
           </Reveal>
@@ -256,9 +259,12 @@ export const HomeContact: React.FC<{ company: Company; contact: Home['contact'] 
               </div>
             ))}
             <div className="mt-[26px]">
-              <Action action={contact.primaryAction} className="h-auto px-5 py-3" variant="mill">
-                <WhatsAppIcon />
-              </Action>
+              <Action
+                action={contact.primaryAction}
+                className="h-auto px-5 py-3"
+                leading={<WhatsAppIcon />}
+                variant="mill"
+              />
             </div>
             <div className="mt-[26px] grid gap-[22px] sm:grid-cols-2">
               <div>

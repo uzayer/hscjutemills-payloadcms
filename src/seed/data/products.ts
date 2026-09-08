@@ -106,7 +106,7 @@ export const products: SeedProduct[] = [
     order: 1,
     category: 'Spinning',
     shortDescription:
-      'Single and multiple ply yarn spun on our own frames, from fine CRP and CRT grades down to heavy sacking counts. Food grade batching available on every quality.',
+      'Single and multiple ply yarn spun on our own frames, from fine CRP and CRT grades down to heavy sacking counts. Food grade batching available on every quality. Full grade table below.',
     overview: [
       'Yarn is spun in the mill at Tiabunia rather than bought in, so the count, the batching oil and the finish are set by your specification and not by whatever a trader has on hand.',
       'The grade tells you the fibre quality and the count, measured in pounds per spindle, tells you how heavy the yarn is. We spin 6 to 48 lb across the CB and CR grades, so most buyers pick the grade first and then the count.',
@@ -183,7 +183,7 @@ export const products: SeedProduct[] = [
     order: 2,
     category: 'Carding',
     shortDescription:
-      'The continuous ribbon of carded fibre that comes off the carding and drawing frames, before it is spun.',
+      'The continuous ribbon of carded fibre that comes off the carding and drawing frames, before it is spun. Bought by felt and needle punch plants, automotive interior suppliers and mills that blend jute with cotton or viscose.',
     overview: [
       'Sliver is the stage between raw fibre and yarn: jute that has been graded, softened, batched, carded and drawn into an even ribbon, ready to be spun or to be used as fibre in its own right.',
       'It is bought by felt and needle punch plants, automotive interior suppliers, and mills that blend jute with cotton or viscose. Because it never reaches our spinning frames, the weight is set to your grams per metre rather than to a yarn count.',
@@ -221,7 +221,7 @@ export const products: SeedProduct[] = [
     order: 3,
     category: 'Cloth',
     shortDescription:
-      'Plain woven jute cloth on the roll, the same cloth our hessian sacks are cut from.',
+      'Plain woven jute cloth on the roll, the same cloth our hessian sacks are cut from. Bag makers, nurseries, geotextile and erosion control, packaging, upholstery backing and event decor all buy it by the roll.',
     overview: [
       'Hessian — burlap, to buyers in North America — is jute woven plain, one warp over one weft, in the width and weight you ask for. It is the same cloth that goes on to our own cutting and sewing floor, sold by the roll to anyone who would rather make up their own.',
       'Bag makers, nurseries, geotextile and erosion control contractors, packaging converters, upholstery backing and event decor suppliers all buy it this way.',
@@ -262,7 +262,7 @@ export const products: SeedProduct[] = [
     order: 4,
     category: 'Cloth',
     shortDescription:
-      'Heavy sacking cloth, woven double warp with a single weft so it takes weight and rough handling.',
+      'Heavy sacking cloth, woven double warp with a single weft so it takes weight and rough handling. Sold on the roll to bag makers and packers who cut and stitch their own sacks. Carries the traditional blue stripe unless you ask for plain.',
     overview: [
       'Sacking cloth is woven double warp against a single weft, so it takes weight and rough handling. It goes out on the roll to bag makers and packers who cut and stitch their own sacks.',
       'It carries the traditional blue stripe unless you ask for plain.',
@@ -297,7 +297,7 @@ export const products: SeedProduct[] = [
     order: 5,
     category: 'Sacks',
     shortDescription:
-      'Plain woven sacks for the soft commodity trade. Breathable, food safe and made to the sizes the coffee and cocoa markets work with.',
+      'Plain woven sacks for the soft commodity trade. Breathable, food safe and made to the sizes the coffee and cocoa markets work with. Herackle sewn with a selvedge mouth, printed with your estate or lot marking.',
     overview: [
       'Coffee and cocoa move in hessian because it breathes. Ours are cut from our own cloth, herackle sewn with a selvedge mouth, and printed with your estate or lot marking, in the sizes the coffee and cocoa markets work with.',
       'Both standard sizes are batched with vegetable oil rather than mineral jute batching oil, so nothing in the bag taints the crop.',
@@ -335,7 +335,7 @@ export const products: SeedProduct[] = [
     order: 6,
     category: 'Sacks',
     shortDescription:
-      'The workhorse of the trade. Twill woven sacking for grain, sugar, rice, cotton seed, flour, cement and animal feed.',
+      'The workhorse of the trade. Twill woven sacking for grain, sugar, rice, cotton seed, flour, cement and animal feed. Standard or VOT (vegetable oil treated) for food grade cargo, plain or printed to your marking.',
     overview: [
       'Twill woven sacking for grain, sugar, rice, cotton seed, flour, cement and animal feed. Standard or VOT — vegetable oil treated — for food grade cargo, plain or printed to your marking.',
       'The chart below is the range we run most often. Size, weight, porter, shots, treatment, mouth finish, marking and packing are all made to your requirement.',

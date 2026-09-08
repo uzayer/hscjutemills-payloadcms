@@ -105,10 +105,9 @@ export default async function ProductDetailPage({ params }: Args) {
                 <Action
                   action={{ label: 'Request a quotation', url: quoteUrl }}
                   className="h-auto px-5 py-3"
+                  leading={<WhatsAppIcon />}
                   variant="mill"
-                >
-                  <WhatsAppIcon />
-                </Action>
+                />
                 <Action
                   action={{
                     label: 'Email the sales desk',
