@@ -141,15 +141,30 @@ product page at 320, 360, 390, 414, 768, 861, 900 and 1024px.
 - **`payload migrate:create` needs a real TTY.** Its rename-or-create prompt hangs
   forever on piped input. Ask the person to run it in their own terminal.
 
+## Resolved since the first draft of this document
+
+- **Provisioning is done.** GitHub repo (`github.com/uzayer/hscjutemills-payloadcms`,
+  public), Turso (`hscjutemills-prod`), R2 (`hscjutemills-media`, on the mill's own
+  Cloudflare account, not the developer's), Vercel, and DNS for `hscjutemills.com` are
+  all live. `docs/deployment.md` describes the process that was actually followed.
+- **Source of truth after launch: the admin panel, not `src/seed/data/`.** The seed ran
+  once, before the first deploy, to carry the transcribed reference content across. Do
+  not re-run `pnpm seed` against production — it will overwrite whatever the Site
+  Administrator has since edited. Treat `src/seed/data/` as historical from here on.
+- **No separate Preview environment, on purpose** (see the update to
+  `docs/adr/0003`). This is a single-editor, six-product site; Payload's own draft/live
+  preview covers pre-publish review without a second Turso database and R2 bucket.
+  Preview deployments (a pushed branch, a PR) will fail to build for lack of
+  `DATABASE_URL`/`R2_*` — that is accepted, not a bug.
+
 ## Open, and nobody has decided
 
 - **Content review.** `src/seed/data/products.ts` is not purely transcribed. The
   reference's card paragraphs, tags and both tables are verbatim, but `overview`,
   `applications`, `buyerChecklist` and `customization` were _derived_ — plausible trade
-  copy for a jute mill, never confirmed by the owner. Have him read them before launch.
-  Everything in `company.ts` and `home.ts` is transcribed and can be trusted.
-- Whether the admin panel or `src/seed/data/` is the long-term source of truth.
+  copy for a jute mill, never confirmed by the owner. Have him read them in `/admin`
+  before treating the copy as final. Everything in `company.ts` and `home.ts` is
+  transcribed and can be trusted.
 - Privacy policy and terms of use.
 - Whether `sales@hscjutemills.com` actually receives mail. The site publishes it.
 - Whether to restore a contact form.
-- Provisioning: GitHub repo, Turso, R2, Vercel, DNS. None of it exists.
