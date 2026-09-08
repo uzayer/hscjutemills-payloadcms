@@ -1,0 +1,435 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@config '../../../tailwind.config.mjs';
+
+@custom-variant dark (&:is([data-theme='dark'] *));
+@custom-variant sm (@media (width >= theme(--breakpoint-sm)));
+@custom-variant md (@media (width >= theme(--breakpoint-md)));
+@custom-variant lg (@media (width >= theme(--breakpoint-lg)));
+@custom-variant xl (@media (width >= theme(--breakpoint-xl)));
+@custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: unset;
+    font-size: unset;
+  }
+}
+
+@plugin "@tailwindcss/typography";
+
+@source inline("lg:col-span-4");
+@source inline("lg:col-span-6");
+@source inline("lg:col-span-8");
+@source inline("lg:col-span-12");
+@source inline("border-border");
+@source inline("bg-card");
+@source inline("border-error");
+@source inline("bg-error/30");
+@source inline("border-success");
+@source inline("bg-success/30");
+@source inline("border-warning");
+@source inline("bg-warning/30");
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 86rem;
+  --font-mono: var(--font-geist-mono);
+  /* Archivo for headings and UI, Source Serif 4 for body, Saira Condensed for labels. */
+  --font-sans: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, 'Times New Roman', serif;
+  --font-condensed: var(--font-saira-condensed), 'Arial Narrow', sans-serif;
+}
+
+@layer utilities {
+  .container {
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+}
+
+:root {
+  color-scheme: light;
+  /*
+   * The mill's own palette, taken from `reference/index.html`: unbleached paper, the
+   * dark green of a mill gate, and the gold of retted jute. The shadcn tokens below
+   * are mapped onto it so every ui/ component inherits the same colours.
+   */
+  --paper: #efe9db;
+  --paper-2: #e6decb;
+  --paper-card: #f6f2e8;
+  --ink: #1e2318;
+  --ink-2: #4a4f3e;
+  --ink-muted: #6e7161;
+  --line: #cfc6ae;
+  --mill: #1d3a2c;
+  --mill-2: #254a38;
+  --mill-ink: #efe9db;
+  --fibre: #a9701a;
+  --fibre-2: #c58c29;
+  --chip: #dfd5be;
+  --mill-shadow: 0 1px 0 rgb(30 35 24 / 6%), 0 10px 30px -22px rgb(30 35 24 / 50%);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-card);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-card);
+  --popover-foreground: var(--ink);
+  --primary: var(--mill);
+  --primary-foreground: var(--mill-ink);
+  --secondary: var(--chip);
+  --secondary-foreground: var(--ink-2);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--fibre);
+  --accent-foreground: #1a1405;
+  --destructive: oklch(57.7% 0.245 27.325deg);
+  --destructive-foreground: oklch(57.7% 0.245 27.325deg);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--fibre);
+  --chart-1: var(--mill);
+  --chart-2: var(--fibre);
+  --chart-3: var(--ink-muted);
+  --chart-4: var(--fibre-2);
+  --chart-5: var(--mill-2);
+  /* The reference is square-edged: 2px on buttons, nothing on cards or tables. */
+  --radius: 2px;
+  --sidebar: var(--paper-card);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--mill);
+  --sidebar-primary-foreground: var(--mill-ink);
+  --sidebar-accent: var(--chip);
+  --sidebar-accent-foreground: var(--ink-2);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--fibre);
+  --success: oklch(78% 0.08 200deg);
+  --warning: oklch(89% 0.1 75deg);
+  --error: oklch(75% 0.15 25deg);
+  --interaction-shadow: var(--mill-shadow);
+  --interaction-shadow-strong: 0 1px 0 rgb(30 35 24 / 8%), 0 18px 44px -24px rgb(30 35 24 / 60%);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #12150f;
+  --paper-2: #191d15;
+  --paper-card: #1b1f17;
+  --ink: #ebe5d5;
+  --ink-2: #c2beac;
+  --ink-muted: #918e7c;
+  --line: #2f3427;
+  --mill: #16281f;
+  --mill-2: #1e3729;
+  --mill-ink: #e7e2d2;
+  --fibre: #d9a445;
+  --fibre-2: #e8b85d;
+  --chip: #242920;
+  --mill-shadow: 0 1px 0 rgb(0 0 0 / 40%), 0 12px 34px -24px rgb(0 0 0 / 90%);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-card);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-card);
+  --popover-foreground: var(--ink);
+  --primary: var(--mill-2);
+  --primary-foreground: var(--mill-ink);
+  --secondary: var(--chip);
+  --secondary-foreground: var(--ink-2);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--fibre);
+  --accent-foreground: #12150f;
+  --destructive: oklch(39.6% 0.141 25.723deg);
+  --destructive-foreground: oklch(63.7% 0.237 25.331deg);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--fibre);
+  --chart-1: var(--mill-2);
+  --chart-2: var(--fibre);
+  --chart-3: var(--ink-muted);
+  --chart-4: var(--fibre-2);
+  --chart-5: var(--ink-2);
+  --sidebar: var(--paper-card);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--mill-2);
+  --sidebar-primary-foreground: var(--mill-ink);
+  --sidebar-accent: var(--chip);
+  --sidebar-accent-foreground: var(--ink-2);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--fibre);
+  --success: oklch(28% 0.1 200deg);
+  --warning: oklch(35% 0.08 70deg);
+  --error: oklch(45% 0.1 25deg);
+  --interaction-shadow: var(--mill-shadow);
+  --interaction-shadow-strong: 0 1px 0 rgb(0 0 0 / 45%), 0 20px 48px -26px rgb(0 0 0 / 95%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-mill: var(--mill);
+  --color-mill-2: var(--mill-2);
+  --color-mill-ink: var(--mill-ink);
+  --color-fibre: var(--fibre);
+  --color-fibre-2: var(--fibre-2);
+  --color-chip: var(--chip);
+  --color-ink-2: var(--ink-2);
+  --color-paper-2: var(--paper-2);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+}
+
+html {
+  background: var(--background);
+  opacity: 0;
+}
+
+html[data-theme='dark'],
+html[data-theme='light'] {
+  opacity: initial;
+}
+
+/* Scroll reveal — state driven by data-reveal attribute, animations on compositor thread */
+[data-reveal] {
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+}
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: var(--reveal-offset, translateY(16px));
+}
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal='hidden'] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal] {
+    transition: none;
+  }
+}
+
+/*
+ * Component-scoped CSS for the parts of the mill design that utility classes render
+ * badly: dot leaders that stretch between a label and its value, a hairline grid that
+ * relies on gap-as-border, and tabular numerals across every specification table.
+ * Everything else on the site is Tailwind.
+ */
+
+/* A small uppercase label above a heading, or as a column head. */
+.mill-label {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--fibre);
+}
+
+/* Label · · · · · value, as a printed spec sheet sets it. */
+.mill-spec {
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+}
+.mill-spec > div {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 5px 0;
+  font-size: 14.5px;
+}
+.mill-spec dt {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.mill-spec .mill-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(-3px);
+}
+.mill-spec dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The fact sheet beside The Mill: a ruled two-column definition list. */
+.mill-facts {
+  border-top: 2px solid var(--ink);
+}
+.mill-facts > div {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.mill-facts dt {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.mill-facts dd {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+/* Specification tables. Header row in mill green, figures in tabular numerals. */
+.mill-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+}
+.mill-table th,
+.mill-table td {
+  text-align: left;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15.5px;
+}
+.mill-table th {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mill-ink);
+  background: var(--mill);
+}
+.mill-table td:first-child {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mill-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.mill-table td:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The process grid draws its rules with a 1px gap rather than per-cell borders. */
+.mill-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+@media (width < 900px) {
+  .mill-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (width < 560px) {
+  .mill-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The hero's claim strip: hairline rules in the inverse palette. */
+.mill-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid color-mix(in srgb, var(--mill-ink) 22%, transparent);
+}
+.mill-strip > div {
+  padding: 16px 18px 20px;
+  border-right: 1px solid color-mix(in srgb, var(--mill-ink) 14%, transparent);
+}
+.mill-strip > div:last-child {
+  border-right: 0;
+}
+@media (width < 860px) {
+  .mill-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mill-strip > div {
+    border-bottom: 1px solid color-mix(in srgb, var(--mill-ink) 14%, transparent);
+  }
+}

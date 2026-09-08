@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Hazrat Shah Chandrapuri Jute Mills">
+  <rect width="48" height="48" fill="#efe9db"/>
+  <g>
+    <rect fill="#1d3a2c" x="1" y="4" width="46" height="10" rx="2"/>
+    <rect fill="#1d3a2c" x="1" y="19" width="46" height="10" rx="2"/>
+    <rect fill="#1d3a2c" x="1" y="34" width="46" height="10" rx="2"/>
+    <rect fill="#a9701a" x="4" y="1" width="10" height="46" rx="2"/>
+    <rect fill="#a9701a" x="19" y="1" width="10" height="46" rx="2"/>
+    <rect fill="#a9701a" x="34" y="1" width="10" height="46" rx="2"/>
+    <rect fill="#1d3a2c" x="4" y="4" width="10" height="10"/>
+    <rect fill="#1d3a2c" x="34" y="4" width="10" height="10"/>
+    <rect fill="#1d3a2c" x="19" y="19" width="10" height="10"/>
+    <rect fill="#1d3a2c" x="4" y="34" width="10" height="10"/>
+    <rect fill="#1d3a2c" x="34" y="34" width="10" height="10"/>
+  </g>
+</svg>

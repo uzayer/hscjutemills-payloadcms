@@ -1,0 +1,21 @@
+{
+  "name": "Hazrat Shah Chandrapuri Jute Mills",
+  "short_name": "HSC Jute Mills",
+  "description": "Food grade jute yarn, jute sliver, hessian cloth, and B-Twill and gunny cloth and sacks, milled in Dumuria, Khulna, Bangladesh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EFE9DB",
+  "theme_color": "#1D3A2C",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

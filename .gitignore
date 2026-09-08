@@ -1,0 +1,19 @@
+build
+dist / media
+node_modules
+.DS_Store
+.env
+.env.*
+!.env.example
+hscjutemills-development.db*
+tsconfig.tsbuildinfo
+.next
+next-env.d.ts
+.vercel
+
+# Payload default media upload directory
+public/media/
+
+public/robots.txt
+public/sitemap*.xml
+
