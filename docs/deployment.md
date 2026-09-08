@@ -20,8 +20,15 @@ development and production do not share a database or a bucket.
 
 ## Order of operations
 
-1. Create the Turso database and R2 bucket, and put their values in `.env`.
-2. Generate the first migration from the settled schema, in your own terminal —
+The seed has to reach the production database **before** the first Vercel build, not
+after. `src/app/(frontend)/page.tsx` calls `requireSitePage('home')`, which throws rather
+than 404s when the page is missing, so a build against an empty database fails outright.
+
+1. Create the GitHub repository and push. There is no remote yet.
+2. Create the Turso database and the R2 bucket. R2 is required even though the site
+   carries no photography: `src/payload.config.ts` throws at boot on Vercel unless all
+   five `R2_*` variables are set. Either create the bucket now, or relax that check.
+3. Generate the first migration from the settled schema, in your own terminal —
    `payload migrate:create` asks an interactive rename-or-create question and hangs
    when its input is piped:
 
@@ -31,10 +38,39 @@ development and production do not share a database or a bucket.
 
    Do this once, from the settled schema, not once per iteration. In development the
    SQLite adapter pushes the schema on connect and no migration is needed at all.
-3. Deploy to Vercel with every environment variable set.
-4. Seed production content: point `DATABASE_URL` at the Turso database and run
-   `pnpm seed`. It is idempotent, so a re-run corrects drift.
-5. Create the Site Administrator account at `/admin` on the deployed site.
+   Commit the result — Vercel needs it in the repository.
+4. Apply the migration to Turso, and seed it, from your machine. Inline variables beat
+   editing `.env`: the seeder loads `dotenv/config`, which does not override variables
+   that are already set, so this cannot accidentally hit the development database.
+
+   ```
+   DATABASE_URL=libsql://... DATABASE_AUTH_TOKEN=... pnpm migrate
+   DATABASE_URL=libsql://... DATABASE_AUTH_TOKEN=... pnpm seed
+   ```
+
+5. Create the Vercel project with every environment variable set, and deploy. The build
+   reads the database — `generateStaticParams` prerenders the six product pages — so it
+   proves the seed landed.
+6. Create the Site Administrator account at `/admin` on the deployed site. Payload's
+   first-user flow; nothing seeds it, and no email adapter is configured, so do not lose
+   the password.
+7. Point `hscjutemills.com` at Vercel and set `NEXT_PUBLIC_SERVER_URL` to match, with no
+   trailing slash. It feeds CORS, canonical URLs, and the sitemap.
+
+## Re-seeding after the site is live
+
+`pnpm seed` is idempotent — it matches each document on its natural key and updates in
+place — so it stays the way to correct content, and re-running it is safe.
+
+What it cannot do is invalidate the deployed site's cache. Every read goes through
+`unstable_cache`, and the seeder passes `context: { disableRevalidate: true }` so the
+revalidation hooks never fire. Even without that flag they would fire inside your local
+Node process, not on Vercel. **After seeding production, redeploy** (an empty commit or
+Vercel's redeploy button is enough) or the site keeps serving the previous content.
+
+Editing in the admin panel does not have this problem — those writes run on Vercel and
+their hooks invalidate the right tags. The trade-off is the other way round: the next
+`pnpm seed` overwrites admin edits to seeded fields.
 
 ## Not wired up
 

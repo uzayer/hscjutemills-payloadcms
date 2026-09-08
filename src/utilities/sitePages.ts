@@ -47,9 +47,9 @@ export const getSitePage = cache(
 
 /**
  * The same read, but throwing when the page is missing. Every public route this backs
- * is a fixed page the importer establishes, so an absent one means the database was
- * migrated without `pnpm import:marketing-site` having been run — a broken deployment
- * rather than a 404 a buyer should ever see.
+ * is a fixed page the seeder establishes, so an absent one means the database was
+ * migrated without `pnpm seed` having been run — a broken deployment rather than a 404
+ * a buyer should ever see.
  */
 export const requireSitePage = async (
   pageType: Page['pageType'],
@@ -59,7 +59,7 @@ export const requireSitePage = async (
 
   if (!page) {
     throw new Error(
-      `The ${pageType} Site Page is missing or unpublished. Run \`pnpm import:marketing-site\` against this database.`,
+      `The ${pageType} Site Page is missing or unpublished. Run \`pnpm seed\` against this database.`,
     )
   }
 
