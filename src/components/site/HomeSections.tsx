@@ -36,8 +36,8 @@ const SectionHead: React.FC<{
 export const HomeHero: React.FC<{ hero: Home['hero'] }> = ({ hero }) => (
   <section className="relative overflow-hidden border-b-[3px] border-fibre bg-mill text-mill-ink">
     <WeaveCanvas className="opacity-50" />
-    <Wrap className="relative pt-[52px] md:pt-[74px]">
-      <div className="grid items-start gap-9 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:items-end md:gap-12">
+    <Wrap className="relative pt-[52px] wide:pt-[74px]">
+      <div className="grid items-start gap-[34px] wide:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] wide:items-end wide:gap-12">
         <div>
           <Reveal direction="none" eager>
             <MillMark className="mb-[22px] size-[52px]" />
@@ -95,7 +95,7 @@ export const HomeMill: React.FC<{ mill: Home['mill']; millFacts: Company['millFa
     style={{ scrollMarginTop: '60px' }}
   >
     <Wrap>
-      <div className="grid items-start gap-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
+      <div className="grid items-start gap-[34px] wide:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] wide:gap-14">
         <Reveal>
           <p className="mill-label">{mill.eyebrow}</p>
           <h2 className="mt-2.5 text-[clamp(27px,3.6vw,38px)] font-bold">{mill.heading}</h2>
@@ -134,7 +134,7 @@ export const HomeProducts: React.FC<{
     <section className="py-[78px]" id="products" style={{ scrollMarginTop: '60px' }}>
       <Wrap>
         <SectionHead eyebrow={products.eyebrow} heading={products.heading} lede={products.lede} />
-        <div className="grid gap-[22px] [grid-template-columns:repeat(auto-fit,minmax(310px,1fr))]">
+        <div className="grid gap-[22px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))]">
           {showcased.map((product, index) => (
             <Reveal delay={Math.min(index, 3) * 0.05} key={product.id}>
               <ProductCard index={index + 1} product={product} />
@@ -196,7 +196,7 @@ export const HomeProcess: React.FC<{ process: Home['process'] }> = ({ process })
 export const HomeMarkets: React.FC<{ markets: Home['markets'] }> = ({ markets }) => (
   <section className="border-t border-border py-[78px]">
     <Wrap>
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-[52px]">
+      <div className="grid items-start gap-8 wide:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] wide:gap-[52px]">
         <Reveal>
           <p className="mill-label">{markets.eyebrow}</p>
           <h2 className="mt-2.5 text-[clamp(27px,3.6vw,38px)] font-bold">{markets.heading}</h2>
@@ -243,7 +243,7 @@ export const HomeContact: React.FC<{ company: Company; contact: Home['contact'] 
         <h2 className="mt-2.5 text-[clamp(28px,4vw,42px)] font-extrabold tracking-[-0.02em]">
           {contact.heading}
         </h2>
-        <div className="mt-[34px] grid items-start gap-9 lg:grid-cols-2 lg:gap-[52px]">
+        <div className="mt-[34px] grid items-start gap-[34px] wide:grid-cols-2 wide:gap-[52px]">
           <div>
             {contact.channels?.map((channel) => (
               <div className="mt-[22px] first:mt-0" key={channel.id ?? channel.label}>
@@ -266,7 +266,7 @@ export const HomeContact: React.FC<{ company: Company; contact: Home['contact'] 
                 variant="mill"
               />
             </div>
-            <div className="mt-[26px] grid gap-[22px] sm:grid-cols-2">
+            <div className="mt-[26px] grid gap-[22px] wide:grid-cols-2">
               <div>
                 <h4 className="font-[family-name:var(--font-condensed)] text-[11px] font-semibold tracking-[0.16em] text-fibre-2 uppercase">
                   {contact.officeHeading}

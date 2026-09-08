@@ -18,9 +18,19 @@ export const Action: React.FC<{
   className?: string
   /** Rendered before the label. The mill's buttons lead with the WhatsApp mark. */
   leading?: React.ReactNode
+  /** Applied to the label. Lets a caller hide it, leaving an icon-only button. */
+  labelClassName?: string
   size?: ButtonProps['size']
   variant?: ButtonProps['variant']
-}> = ({ action, children, className, leading, size = 'lg', variant = 'default' }) => {
+}> = ({
+  action,
+  children,
+  className,
+  labelClassName,
+  leading,
+  size = 'lg',
+  variant = 'default',
+}) => {
   if (!action?.url) return null
 
   const classes = cn(buttonVariants({ size, variant }), className)
@@ -29,8 +39,10 @@ export const Action: React.FC<{
     return (
       <a className={classes} href={action.url} rel="noreferrer" target="_blank">
         {leading}
-        <span>{action.label}</span>
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className={labelClassName}>{action.label}</span>
+        <span className="sr-only">
+          {labelClassName ? `${action.label} ` : null}(opens in a new tab)
+        </span>
         {children}
       </a>
     )
@@ -39,7 +51,7 @@ export const Action: React.FC<{
   return (
     <Link className={classes} href={action.url}>
       {leading}
-      <span>{action.label}</span>
+      <span className={labelClassName}>{action.label}</span>
       {children}
     </Link>
   )

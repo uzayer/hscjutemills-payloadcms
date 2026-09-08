@@ -66,7 +66,7 @@ export const ProductCategoryGrid: React.FC<{
               <h2 className="mt-2.5 text-[clamp(24px,3vw,32px)] font-bold">{category.title}</h2>
               <p className="mt-3 text-ink-2">{category.description}</p>
             </div>
-            <div className="grid gap-[22px] [grid-template-columns:repeat(auto-fit,minmax(310px,1fr))]">
+            <div className="grid gap-[22px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))]">
               {categoryProducts.map((product, index) => (
                 <Reveal delay={Math.min(index, 3) * 0.05} key={product.id}>
                   <ProductCard product={product} />

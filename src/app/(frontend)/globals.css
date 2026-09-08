@@ -9,6 +9,13 @@
 @custom-variant lg (@media (width >= theme(--breakpoint-lg)));
 @custom-variant xl (@media (width >= theme(--breakpoint-xl)));
 @custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
+/*
+ * The mill's own breakpoint. `reference/index.html` collapses the hero, the mill, the
+ * markets and the contact section to one column at `max-width: 860px`, which is between
+ * Tailwind's md and lg — using either left a band of tablet widths laid out differently
+ * from the design. `wide:` is the complement of that query.
+ */
+@custom-variant wide (@media (width >= 861px));
 
 @layer base {
   h1,
@@ -401,12 +408,12 @@ html[data-theme='light'] {
   background: var(--line);
   border: 1px solid var(--line);
 }
-@media (width < 900px) {
+@media (max-width: 900px) {
   .mill-steps {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (width < 560px) {
+@media (max-width: 560px) {
   .mill-steps {
     grid-template-columns: 1fr;
   }
@@ -425,7 +432,7 @@ html[data-theme='light'] {
 .mill-strip > div:last-child {
   border-right: 0;
 }
-@media (width < 860px) {
+@media (max-width: 860px) {
   .mill-strip {
     grid-template-columns: 1fr 1fr;
   }
