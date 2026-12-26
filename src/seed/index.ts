@@ -46,6 +46,7 @@ const upsert = async <T extends 'pages' | 'product-categories' | 'products'>(
     limit: 1,
     pagination: false,
     where: where as never,
+    overrideAccess: true,
   })
 
   const document = existing.docs[0]
@@ -56,11 +57,13 @@ const upsert = async <T extends 'pages' | 'product-categories' | 'products'>(
         id: document.id,
         data: { ...data, _status: 'published' } as never,
         context: { disableRevalidate: true },
+        overrideAccess: true,
       })
     : await payload.create({
         collection,
         data: { ...data, _status: 'published' } as never,
         context: { disableRevalidate: true },
+        overrideAccess: true,
       })
 }
 
@@ -70,6 +73,7 @@ await payload.updateGlobal({
   slug: 'company',
   data: company as never,
   context: { disableRevalidate: true },
+  overrideAccess: true,
 })
 payload.logger.info('Company details written.')
 
@@ -77,11 +81,13 @@ await payload.updateGlobal({
   slug: 'header',
   data: header as never,
   context: { disableRevalidate: true },
+  overrideAccess: true,
 })
 await payload.updateGlobal({
   slug: 'footer',
   data: footer as never,
   context: { disableRevalidate: true },
+  overrideAccess: true,
 })
 payload.logger.info('Header and Footer written.')
 

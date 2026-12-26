@@ -1,6 +1,4 @@
 import type { CollectionConfig, Field } from 'payload'
-import { slugField } from 'payload'
-
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
@@ -51,12 +49,13 @@ const specificationTableFields: Field[] = [
   },
 ]
 
-export const Products: CollectionConfig<'products'> = {
+export const Products: CollectionConfig = {
   slug: 'products',
   access: {
     create: authenticated,
     delete: authenticated,
     read: authenticatedOrPublished,
+    readVersions: authenticated,
     update: authenticated,
   },
   admin: {
@@ -113,7 +112,11 @@ export const Products: CollectionConfig<'products'> = {
         step: 1,
       },
     },
-    slugField({ useAsSlug: 'name' }),
+    {
+      name: 'slug',
+      type: 'slug',
+      useAsSlug: 'name',
+    },
     {
       type: 'tabs',
       tabs: [
@@ -224,4 +227,5 @@ export const Products: CollectionConfig<'products'> = {
     afterChange: [revalidateProduct],
     afterDelete: [revalidateProductDelete],
   },
+  authorship: false,
 }

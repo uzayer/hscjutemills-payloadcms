@@ -140,4 +140,6 @@ export const Company: GlobalConfig = {
     },
   ],
   hooks: { afterChange: [revalidateCompany] },
+  versions: false,
+  authorship: false,
 }

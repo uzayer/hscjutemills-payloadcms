@@ -31,12 +31,13 @@ const previewPath = (data: Partial<Page>) => {
  * edits the copy inside a structure the public routes already know how to render,
  * and cannot rearrange or delete the sections those routes depend on.
  */
-export const Pages: CollectionConfig<'pages'> = {
+export const Pages: CollectionConfig = {
   slug: 'pages',
   access: {
     create: authenticated,
     delete: authenticated,
     read: authenticatedOrPublished,
+    readVersions: authenticated,
     update: authenticated,
   },
   admin: {
@@ -112,4 +113,5 @@ export const Pages: CollectionConfig<'pages'> = {
     drafts: true,
     maxPerDoc: 50,
   },
+  authorship: false,
 }
